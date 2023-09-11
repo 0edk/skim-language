@@ -1,0 +1,35 @@
+# basic currying
+(x => y => x + y) 3 5;
+# basic recursion
+f := x => ==x ? 1 : f 0; f 3;
+# factorial
+fact := n => ==n ? 1 : n*fact(n-); fact 6;
+# append to list
+append := l => x => l ? ((1 ? l) : append (?l) x) : x; append (3:5) 2;
+# primality test
+rem := a => b => a - (a/b)*b;
+prime := n => g => g*g < n + 1 ? (rem n g == 0 ? : prime n (g + 1)) : 1;
+prime 9 2;
+prime 19 2;
+# prime factorise
+div := a => b => a == a/b*b;
+factor := n=>g=> n<g*g ? n : (div n g ? (g : factor (n/g) g) : (factor n (g+1)));
+factor 5782 2;
+# sorting algorithm (insertion sort, kinda)
+ins := a => l => (1?l) ? ((1?l) < a ? ((1?l):(ins a (?l))) : (a:l)) : a;
+sort := v => (?v) ? ins (1?v) (sort (?v)) : v;
+sort (3:7:4:5:2:);
+# square root fraction finder (passes)
+sq := pq => ((1?pq) * (1?pq)) / ((?pq) * (?pq));
+farey := ab => cd => ((1?ab) + (1?cd)):((?ab) + (?cd));
+sqrt := n => ab => cd => MD < (?ab) ?
+    (ab:cd) :
+    (ff := farey ab cd; sq ff < n ? sqrt n ff cd : sqrt n ab ff);
+MD := 30;
+sqrt 3 (1:1) (2:1);
+# variadic "all" (logical and) function (passes)
+all := x => (x ? x == 0 :) ? 1 : (x ? all : allF);
+allF := x => (x ? x == 0 :) ? : allF;
+all (5 < 3) (0 == 0) (2 + 2 == 5) 0;
+# return value
+99

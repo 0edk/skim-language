@@ -1,0 +1,47 @@
+# https://projecteuler.net/archives
+# helpers
+all := x => (x ? x == 0 :) ? 1 : (x ? all : allF);
+allF := x => (x ? x == 0 :) ? : allF;
+max := f => a => b => a < b ? (m := max f (a+) b; m < f a ? f a : m) : f a;
+reduce := f => a => b => a < b ? f (reduce f a (b-)) b : a;
+fold := f => l => (?l) ? f (fold f (?l)) (1?l) : (1?l);
+sq := x => x*x;
+zl := z => (?(1?z)) ? ( (1?(1?z)) : (?(1?z)) : (?z) ) : (:z);
+zr := z => (?(?z)) ? ( ((1?z):(1?(?z))) : (?(?z)) ) : (z:);
+# Problem 1: Multiples of 3 or 5
+div35 := n => n / 3 * 3 == n ? 1 : (n / 5 * 5 == n);
+sum35 := n => (n < 0) ? 0 : ((div35 n ? n : 0) + sum35 (n - 1));
+sum35 999;
+# Answer: 233168
+# Problem 2: Even Fibonacci Numbers
+efs := a => b => a < MAX ? (a / 2 * 2 == a ? a : 0) + efs b (a + b) : 0;
+MAX := 4000000;
+efs 1 1;
+# Answer: 4613732
+# Problem 3: Largest Prime Factor
+pf := n => g => n < g ? : (n/g*g == n ? (g:(pf (n/g) g)) : pf n (g + 1));
+pf 600851475143;
+# Answer: 6857
+# Problem 4: Largest Palindrome Product
+digit := n => k => k == 0 ? n - n/10*10 : digit (n/10) (k-1);
+pal2 := n => all (1000 < n) (digit n 0 == digit n 3) (digit n 1 == digit n 2) 0;
+maxpal2 := max (m => max (n => pal2 (m*n) ? m*n : 0) 10 99) 10 99;
+pal3 := n => (d := digit; all (100000 < n) (d n 0 == d n 5) (d n 1 == d n 4) (d n 2 == d n 3) 0);
+maxpal3 := max (m => max (n => pal3 (m*n) ? m*n : 0) 100 999) 990 999;
+# Answer: >= 906609 (unsatisfactorily slow)
+# Problem 5: Smallest Multiple
+div := a => b => a == a/b*b;
+factor := n=>g=> n<g*g ? n : (div n g ? (g : factor (n/g) g) : (factor n (g+1)));
+mfl := a => b => ((1?a) ? ((1?b) ?
+    ((1?a) < (1?b) ?
+        ((1?a) : mfl (?a) b) :
+        ((1?b) < (1?a) ? ((1?b) : mfl a (?b)) : ((1?a) : mfl (?a) (?b)))) :
+    a) : ((1?b) ? b : 99));
+fold (x => y => x * y) (reduce (x => y => mfl x (factor y 2)) 1 20);
+# Answer: 232792560
+# Problem 6: Sum Square Difference
+ssq := n => sq (reduce (x => y => x + y) 1 n) - reduce (x => y => x + y*y) 1 n;
+ssq 100;
+# Answer: 25164150
+# Problem 7: 10001st Prime
+
