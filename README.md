@@ -24,6 +24,7 @@ Each token can be:
 
 These are the operators, by precedence levels, tight to loose:
 |Associativity  |Operator(s)|
+|---------------|-----------|
 |Left           |`@`        |
 |Left           |`*`, `/`   |
 |Left           |`+`, `-`   |
@@ -36,7 +37,9 @@ These are the operators, by precedence levels, tight to loose:
 
 Whitespace between tokens is allowed and ignored.
 Between any two tokens, another may be inserted: take the left token as the row, the right token as the column, and look in the following table.
+
 {% rowheaders %}
+
 |   |op |id |num|(  |)  |
 |---|---|---|---|---|---|
 |op |`_`|   |   |   |`_`|
